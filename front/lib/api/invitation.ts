@@ -91,7 +91,7 @@ export async function updateInvitationStatusAndRole(
   const existingInvitation = await MembershipInvitationModel.findOne({
     where: {
       workspaceId: owner.id,
-      id: invitation.id,
+      id: { equals: invitation.id },
     },
   });
 
